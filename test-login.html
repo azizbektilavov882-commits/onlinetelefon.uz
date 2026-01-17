@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Test</title>
+    <style>
+        body { font-family: Arial; max-width: 500px; margin: 50px auto; padding: 20px; }
+        .form-group { margin: 15px 0; }
+        input { width: 100%; padding: 8px; }
+        button { padding: 10px 20px; cursor: pointer; }
+        #result { margin-top: 20px; padding: 10px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Login Test</h1>
+    
+    <div class="form-group">
+        <label>Telefon:</label>
+        <input type="tel" id="phone" value="+998901234567">
+    </div>
+    
+    <div class="form-group">
+        <label>Ism:</label>
+        <input type="text" id="name" value="Test User">
+    </div>
+    
+    <button onclick="testLogin()">Test Login</button>
+    
+    <div id="result"></div>
+
+    <script>
+        async function testLogin() {
+            const phone = document.getElementById('phone').value;
+            const name = document.getElementById('name').value;
+            const result = document.getElementById('result');
+            
+            result.innerHTML = 'Yuborilmoqda...';
+            
+            try {
+                console.log('Requesting:', { phone, name });
+                
+                const response = await fetch('http://localhost:3000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone, name })
+                });
+                
+                console.log('Response status:', response.status);
+                
+                const data = await response.json();
+                console.log('Response data:', data);
+                
+                result.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                
+                if (data.success && data.user) {
+                    result.innerHTML += '<p style="color: green;">✅ Login muvaffaqiyatli!</p>';
+                } else {
+                    result.innerHTML += '<p style="color: red;">❌ Login muvaffaqiyatsiz</p>';
+                }
+            } catch (err) {
+                console.error('Error:', err);
+                result.innerHTML = '<p style="color: red;">Xato: ' + err.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>

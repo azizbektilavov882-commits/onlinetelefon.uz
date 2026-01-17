@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulot - TezFon</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="product-detail.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <h1><a href="index.html">TezFon</a></h1>
+                </div>
+
+                <div class="header-actions">
+                    <div class="cart-btn" id="cartBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+
+                    <button class="user-btn" id="userBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span id="userName">Kirish</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="product-detail-main">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">Bosh sahifa</a>
+                <span>›</span>
+                <span id="productBreadcrumb">Mahsulot</span>
+            </nav>
+
+            <div class="product-detail" id="productDetail">
+                <!-- Mahsulot ma'lumotlari bu yerda yuklanadi -->
+            </div>
+
+            <section class="product-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="specs">Xususiyatlar</button>
+                    <button class="tab-btn" data-tab="reviews">Izohlar</button>
+                    <button class="tab-btn" data-tab="delivery">Yetkazib berish</button>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane active" id="specs">
+                        <div class="specs-grid" id="specsGrid">
+                            <!-- Xususiyatlar bu yerda -->
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="reviews">
+                        <div class="reviews-section">
+                            <div class="add-review" id="addReviewSection">
+                                <h3>Izoh qoldiring</h3>
+                                <div class="rating-select" id="ratingSelect">
+                                    <span class="star" data-rating="1">★</span>
+                                    <span class="star" data-rating="2">★</span>
+                                    <span class="star" data-rating="3">★</span>
+                                    <span class="star" data-rating="4">★</span>
+                                    <span class="star" data-rating="5">★</span>
+                                </div>
+                                <textarea id="reviewText" placeholder="Fikringizni yozing..." rows="4"></textarea>
+                                <button class="btn btn-primary" id="submitReview">Yuborish</button>
+                            </div>
+                            <div class="reviews-list" id="reviewsList">
+                                <!-- Izohlar bu yerda -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="delivery">
+                        <div class="delivery-info">
+                            <div class="delivery-option">
+                                <h4>🚚 Tezkor yetkazib berish</h4>
+                                <p>Toshkent bo'ylab 1-2 kun ichida</p>
+                                <p>Narxi: 25,000 so'm</p>
+                            </div>
+                            <div class="delivery-option">
+                                <h4>📦 Ofisdan olish</h4>
+                                <p>Bizning ofisdan bepul olish</p>
+                                <p>Manzil: Amir Temur ko'chasi, 100</p>
+                            </div>
+                            <div class="delivery-option">
+                                <h4>📮 APS Pochta</h4>
+                                <p>Butun O'zbekiston bo'ylab</p>
+                                <p>2-5 kun ichida</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-products">
+                <h2>O'xshash mahsulotlar</h2>
+                <div class="products-grid" id="relatedProducts">
+                    <!-- O'xshash mahsulotlar -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tizimga kirish</h2>
+                <button class="modal-close" id="closeAuthModal">×</button>
+            </div>
+            <form id="authForm">
+                <div class="form-group">
+                    <label>Telefon raqam</label>
+                    <input type="tel" id="phoneInput" placeholder="+998 90 123 45 67" required>
+                </div>
+                <div class="form-group">
+                    <label>Ismingiz</label>
+                    <input type="text" id="nameInput" placeholder="Ismingizni kiriting" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Kirish</button>
+                    <button type="button" class="btn btn-secondary" id="cancelAuth">Bekor qilish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="product-detail.js"></script>
+</body>
+</html>

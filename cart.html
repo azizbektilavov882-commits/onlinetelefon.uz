@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savat - TezFon</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        <h1>TezFon</h1>
+                    </a>
+                </div>
+                <div class="header-actions">
+                    <button class="user-btn" id="userBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span id="userName">Kirish</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="cart-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>🛒 Savat</h1>
+                <a href="index.html" class="back-btn">← Orqaga</a>
+            </div>
+
+            <div class="cart-content" id="cartContent">
+                <div class="cart-empty" id="cartEmpty" style="display: none;">
+                    <div class="empty-icon">🛒</div>
+                    <h2>Savat bo'sh</h2>
+                    <p>Hozircha hech narsa qo'shilmagan</p>
+                    <a href="index.html" class="btn btn-primary">Xarid qilish</a>
+                </div>
+
+                <div class="cart-items" id="cartItems"></div>
+                
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <div class="summary-row">
+                        <span>Mahsulotlar:</span>
+                        <span id="itemsTotal">0 so'm</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Yetkazib berish:</span>
+                        <span id="deliveryFee">Bepul</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Jami:</span>
+                        <span id="grandTotal">0 so'm</span>
+                    </div>
+                    <button class="btn btn-primary btn-large" id="checkoutBtn">
+                        Buyurtma berish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Buyurtma berish</h2>
+                <button class="modal-close" id="closeCheckoutModal">×</button>
+            </div>
+            <form id="checkoutForm">
+                <div class="checkout-section">
+                    <h3>Yetkazib berish</h3>
+                    <div class="delivery-options">
+                        <label class="radio-option">
+                            <input type="radio" name="delivery" value="office" checked>
+                            <span>Ofisdan olish (Bepul)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="delivery" value="courier">
+                            <span>Kuryer (50,000 so'm)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="delivery" value="post">
+                            <span>APS Pochta (30,000 so'm)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="checkout-section" id="addressSection" style="display: none;">
+                    <h3>Manzil</h3>
+                    <textarea id="addressInput" placeholder="To'liq manzilni kiriting..." rows="3"></textarea>
+                </div>
+
+                <div class="checkout-section">
+                    <h3>To'lov usuli</h3>
+                    <div class="payment-options">
+                        <label class="radio-option">
+                            <input type="radio" name="payment" value="cash" checked>
+                            <span>💰 Naqd pul</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="payment" value="card">
+                            <span>💳 Plastik karta</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="payment" value="click">
+                            <span>📱 Click</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="payment" value="payme">
+                            <span>📱 Payme</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h3>Qo'shimcha ma'lumot</h3>
+                    <textarea id="notesInput" placeholder="Izoh (ixtiyoriy)..." rows="2"></textarea>
+                </div>
+
+                <div class="checkout-total">
+                    <div class="total-row">
+                        <span>Jami to'lov:</span>
+                        <span id="checkoutTotal">0 so'm</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success btn-large">
+                        Buyurtmani tasdiqlash
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="cancelCheckout">
+                        Bekor qilish
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="cart.js"></script>
+</body>
+</html>

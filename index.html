@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TezFon - Online Telefon Do'koni</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <h1>TezFon</h1>
+                </div>
+
+                <div class="search-box desktop-search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Telefon qidirish..." class="search-input">
+                </div>
+
+                <div class="header-actions">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+
+                    <div class="cart-btn" id="cartBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+
+                    <button class="user-btn" id="userBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span id="userName">Kirish</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="search-box mobile-search">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="mobileSearchInput" placeholder="Telefon qidirish..." class="search-input">
+            </div>
+        </div>
+    </header>
+
+   
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <div class="mobile-user-info" id="mobileUserInfo"></div>
+        </div>
+    </div>
+
+    
+    <section class="promo-section" id="promoSection">
+        <div class="container">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                Aksiyalar
+            </h2>
+            <div class="promo-carousel">
+                <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Oldingi">‹</button>
+                <div class="promo-viewport">
+                    <div class="promo-grid" id="promoGrid"></div>
+                </div>
+                <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Keyingi">›</button>
+                <div class="carousel-dots" id="carouselDots" aria-hidden="false"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="tabs-container">
+        <div class="container">
+            <div class="tabs" id="tabs">
+                <button class="tab active" data-tab="all">Barchasi</button>
+                <button class="tab" data-tab="promo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    Aksiyalar
+                </button>
+                <button class="tab" data-tab="trend">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                        <polyline points="16 7 22 7 22 13"></polyline>
+                    </svg>
+                    Trend
+                </button>
+                <button class="tab" data-tab="bestseller">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    Ko'p sotilgan
+                </button>
+                <button class="tab" data-tab="cheap">Arzon</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                Mijozlar Fikri
+            </h2>
+            <div class="reviews-carousel" id="reviewsCarousel">
+                <button class="carousel-btn carousel-prev" id="reviewsPrev">‹</button>
+                <div class="reviews-viewport">
+                    <div class="reviews-grid" id="reviewsGrid"></div>
+                </div>
+                <button class="carousel-btn carousel-next" id="reviewsNext">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Section -->
+    <section class="delivery-section">
+        <div class="container">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19V5M5 8h14v10H5z"></path>
+                </svg>
+                Yetkazib Berish
+            </h2>
+            <div class="delivery-grid">
+                <div class="delivery-card">
+                    <div class="delivery-icon">📍</div>
+                    <h3>Google Maps</h3>
+                    <p>Siz o'rningizda yetkazib berish</p>
+                    <button class="btn btn-primary" onclick="openGoogleMaps()">Xarita</button>
+                </div>
+                <div class="delivery-card">
+                    <div class="delivery-icon">🚚</div>
+                    <h3>APS Pochta</h3>
+                    <p>Tezkor va xavfsiz yetkazib berish</p>
+                    <button class="btn btn-primary" onclick="showAPSInfo()">Ma'lumot</button>
+                </div>
+                <div class="delivery-card">
+                    <div class="delivery-icon">📦</div>
+                    <h3>Ofis Topshirig'i</h3>
+                    <p>Bizning ofisdan olib ketish</p>
+                    <button class="btn btn-primary" onclick="showOfficeInfo()">Manzil</button>
+                </div>
+            </div>
+            <div class="delivery-map" id="deliveryMap">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.2765652372384!2d69.2401!3d41.2995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b8b8b8b8b8b%3A0x0!2sUzbekistan%2CTashkent!5e0!3m2!1sen!2sus!4v1000000000000" 
+                    width="100%" height="400" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>TezFon Haqida</h3>
+                    <p>Online telefon do'koni - eng yangi va sifatli telefonlar.</p>
+                    <div class="social-links">
+                        <a href="#">📱 Telegram</a>
+                        <a href="#">📘 Facebook</a>
+                        <a href="#">📷 Instagram</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Bog'lanish</h3>
+                    <p>☎️ +998 (94) 880-25-45</p>
+                    <p>📧 info@tezfon.uz</p>
+                    <p>🕐 Ishchi vaqti: 9:00 - 21:00</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Manzillar</h3>
+                    <p>📍 Toshkent: Amir Temur ko'chasi, 100</p>
+                    <p>📍 Samarqand: Registan ko'chasi, 50</p>
+                    <p>📍 Bukhara: Ark ko'chasi, 25</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Tolov Usullari</h3>
+                    <p>💳 Visa / MasterCard</p>
+                    <p>📱 Click / Payme</p>
+                    <p>💰 Naqd pul</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TezFon - Barcha huquqlar himoyalangan</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tizimga kirish</h2>
+                <button class="modal-close" id="closeAuthModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="authForm">
+                <div class="form-group">
+                    <label>Telefon raqam</label>
+                    <input type="tel" id="phoneInput" placeholder="+998 90 123 45 67" required>
+                </div>
+                <div class="form-group">
+                    <label>Ismingiz</label>
+                    <input type="text" id="nameInput" placeholder="Ismingizni kiriting" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Kirish</button>
+                    <button type="button" class="btn btn-secondary" id="cancelAuth">Bekor qilish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <div class="modal" id="adminModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Admin Panel</h2>
+                <button class="modal-close" id="closeAdminModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="admin-section">
+                <h3>Yangi mahsulot qo'shish</h3>
+                <form id="addProductForm">
+                    <input type="text" id="productName" placeholder="Nomi" required>
+                    <input type="number" id="productPrice" placeholder="Narxi" required>
+                    <input type="number" id="productOldPrice" placeholder="Eski narxi">
+                    <input type="text" id="productImage" placeholder="Rasm URL" required>
+                    <select id="productCategory">
+                        <option value="budget">Budget</option>
+                        <option value="premium">Premium</option>
+                        <option value="flagship">Flagship</option>
+                    </select>
+                    <button type="submit" class="btn btn-success">Qo'shish</button>
+                </form>
+            </div>
+
+            <div class="admin-section">
+                <h3>Aksiya belgilash</h3>
+                <div class="promo-form">
+                    <select id="promoProduct">
+                        <option value="">Mahsulotni tanlang</option>
+                    </select>
+                    <input type="number" id="promoDays" min="1" value="1" placeholder="Kunlar soni">
+                    <button class="btn btn-warning" id="setPromoBtn">Aksiya belgilash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="modal" id="commentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Izohlar</h2>
+                <button class="modal-close" id="closeCommentModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div id="commentFormContainer" class="comment-form">
+                <div class="rating-select" id="ratingSelect">
+                    <span class="star" data-rating="1">★</span>
+                    <span class="star" data-rating="2">★</span>
+                    <span class="star" data-rating="3">★</span>
+                    <span class="star" data-rating="4">★</span>
+                    <span class="star" data-rating="5">★</span>
+                </div>
+                <textarea id="commentText" placeholder="Fikringizni yozing..." rows="3"></textarea>
+                <button class="btn btn-primary" id="submitComment">Yuborish</button>
+            </div>
+
+            <div class="comments-list" id="commentsList"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
