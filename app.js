@@ -6,7 +6,8 @@ const DB_KEYS = {
     PRODUCTS: 'phone_store_products',
     USER: 'phone_store_user',
     CART: 'phone_store_cart',
-    COMMENTS: 'phone_store_comments'
+    COMMENTS: 'phone_store_comments',
+    WISHLIST: 'phone_store_wishlist'
 };
 
 const initialProducts = [
@@ -92,6 +93,7 @@ let currentUser = null;
 let products = [];
 let cart = [];
 let comments = {};
+let wishlist = [];
 let activeTab = 'all';
 let searchQuery = '';
 let selectedProductForComment = null;
@@ -131,11 +133,13 @@ function loadData() {
     const savedUser = localStorage.getItem(DB_KEYS.USER);
     const savedCart = localStorage.getItem(DB_KEYS.CART);
     const savedComments = localStorage.getItem(DB_KEYS.COMMENTS);
+    const savedWishlist = localStorage.getItem(DB_KEYS.WISHLIST);
 
     products = savedProducts ? JSON.parse(savedProducts) : initialProducts;
     currentUser = savedUser ? JSON.parse(savedUser) : null;
     cart = savedCart ? JSON.parse(savedCart) : [];
     comments = savedComments ? JSON.parse(savedComments) : {};
+    wishlist = savedWishlist ? JSON.parse(savedWishlist) : [];
 
     if (!savedProducts) {
         saveData(DB_KEYS.PRODUCTS, products);
@@ -143,6 +147,7 @@ function loadData() {
 
     updateUserUI();
     updateCartCount();
+    updateWishlistCount();
 }
 
 
@@ -597,12 +602,18 @@ function createPromoCard(product) {
 
 function createProductCard(product) {
     const productComments = comments[product.id] || [];
+    const inWishlist = isInWishlist(product.id);
     
     return `
         <div class="product-card">
             <div class="product-image">
                 <img src="${product.image}" alt="${product.name}">
                 ${product.oldPrice ? `<div class="discount-badge">-${Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)}%</div>` : ''}
+                <button class="wishlist-toggle ${inWishlist ? 'active' : ''}" onclick="toggleWishlist(${JSON.stringify(product).replace(/"/g, '&quot;')})">
+                    <svg viewBox="0 0 24 24" fill="${inWishlist ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </button>
             </div>
             <div class="product-info">
                 <h3 class="product-name">${product.name}</h3>
@@ -893,17 +904,93 @@ function toggleMobileMenu() {
 
 // Savat
 function showCart() {
-    if (cart.length === 0) {
-        alert('Savat bo\'sh!');
+    // Savatga o'tish (alohida sahifa)
+    window.location.href = 'cart.html';
+}
+
+// Sevimlilar funksiyalari
+async function toggleWishlist(product) {
+    if (!currentUser) {
+        alert('Iltimos avval tizimga kiring!');
+        openModal(authModal);
         return;
     }
 
-    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    const cartItems = cart.map(item => 
-        `${item.name} x${item.quantity} - ${formatPrice(item.price * item.quantity)} so'm`
+    try {
+        const response = await fetch(`${API_URL}/wishlist`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                userId: currentUser.id,
+                productId: product.id
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            if (data.action === 'added') {
+                wishlist.push(product);
+                alert('❤️ Sevimlilarga qo\'shildi!');
+            } else {
+                wishlist = wishlist.filter(w => w.id !== product.id);
+                alert('💔 Sevimlilardan o\'chirildi!');
+            }
+            
+            saveData(DB_KEYS.WISHLIST, wishlist);
+            updateWishlistCount();
+            renderProducts();
+        } else {
+            alert('Xato: ' + data.error);
+        }
+    } catch (err) {
+        console.error('Wishlist xatosi:', err);
+        
+        // Fallback - mahalliy saqlash
+        const existingIndex = wishlist.findIndex(w => w.id === product.id);
+        if (existingIndex >= 0) {
+            wishlist.splice(existingIndex, 1);
+            alert('💔 Sevimlilardan o\'chirildi!');
+        } else {
+            wishlist.push(product);
+            alert('❤️ Sevimlilarga qo\'shildi!');
+        }
+        
+        saveData(DB_KEYS.WISHLIST, wishlist);
+        updateWishlistCount();
+        renderProducts();
+    }
+}
+
+function updateWishlistCount() {
+    const wishlistCount = document.getElementById('wishlistCount');
+    if (wishlistCount) {
+        wishlistCount.textContent = wishlist.length;
+        wishlistCount.style.display = wishlist.length > 0 ? 'flex' : 'none';
+    }
+}
+
+function isInWishlist(productId) {
+    return wishlist.some(w => w.id === productId);
+}
+
+function showWishlist() {
+    if (!currentUser) {
+        alert('Iltimos avval tizimga kiring!');
+        openModal(authModal);
+        return;
+    }
+
+    if (wishlist.length === 0) {
+        alert('Sevimlilar ro\'yxati bo\'sh!');
+        return;
+    }
+
+    const wishlistItems = wishlist.map(item => 
+        `❤️ ${item.name} - ${formatPrice(item.price)} so'm`
     ).join('\n');
     
-    alert(`SAVAT:\n\n${cartItems}\n\nJami: ${formatPrice(total)} so'm`);
+    alert(`SEVIMLILAR:\n\n${wishlistItems}\n\nJami: ${wishlist.length} ta mahsulot`);
 }
 
 // Yordamchi funksiyalar

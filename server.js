@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
@@ -25,7 +25,8 @@ const DB_FILES = {
     PRODUCTS: path.join(DB_DIR, 'products.json'),
     USERS: path.join(DB_DIR, 'users.json'),
     ORDERS: path.join(DB_DIR, 'orders.json'),
-    COMMENTS: path.join(DB_DIR, 'comments.json')
+    COMMENTS: path.join(DB_DIR, 'comments.json'),
+    WISHLIST: path.join(DB_DIR, 'wishlist.json')
 };
 
 // Fayl o'qish
@@ -261,6 +262,51 @@ app.get('/api/orders', (req, res) => {
 
     const orders = readDB(DB_FILES.ORDERS);
     res.json(orders);
+});
+
+// Sevimlilar qo'shish/o'chirish
+app.post('/api/wishlist', (req, res) => {
+    const { userId, productId } = req.body;
+
+    if (!userId || !productId) {
+        return res.status(400).json({ error: 'Foydalanuvchi va mahsulot ID kerak' });
+    }
+
+    const wishlist = readDB(DB_FILES.WISHLIST);
+    const existingIndex = wishlist.findIndex(w => w.userId === userId && w.productId === productId);
+
+    if (existingIndex >= 0) {
+        // Sevimlilardan o'chirish
+        wishlist.splice(existingIndex, 1);
+        writeDB(DB_FILES.WISHLIST, wishlist);
+        res.json({ success: true, action: 'removed', message: 'Sevimlilardan o\'chirildi' });
+    } else {
+        // Sevimlilarga qo'shish
+        const newWishItem = {
+            id: Date.now(),
+            userId,
+            productId,
+            createdAt: new Date()
+        };
+        wishlist.push(newWishItem);
+        writeDB(DB_FILES.WISHLIST, wishlist);
+        res.json({ success: true, action: 'added', message: 'Sevimlilarga qo\'shildi' });
+    }
+});
+
+// Foydalanuvchi sevimlilarini olish
+app.get('/api/wishlist/:userId', (req, res) => {
+    const userId = parseInt(req.params.userId);
+    const wishlist = readDB(DB_FILES.WISHLIST);
+    const products = readDB(DB_FILES.PRODUCTS);
+    
+    const userWishlist = wishlist.filter(w => w.userId === userId);
+    const wishlistProducts = userWishlist.map(w => {
+        const product = products.find(p => p.id === w.productId);
+        return product ? { ...product, wishlistId: w.id } : null;
+    }).filter(Boolean);
+
+    res.json({ success: true, wishlist: wishlistProducts });
 });
 
 // Server ishga tushirish

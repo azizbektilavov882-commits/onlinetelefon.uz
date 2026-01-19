@@ -12,22 +12,28 @@
         <div class="container">
             <div class="header-content">
                 <div class="logo">
-                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                    </svg>
-                    <h1><a href="index.html">TezFon</a></h1>
+                    <a href="index.html">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        <h1>TezFon</h1>
+                    </a>
                 </div>
-
                 <div class="header-actions">
-                    <div class="cart-btn" id="cartBtn">
+                    <button class="wishlist-btn" id="wishlistBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <span class="wishlist-count" id="wishlistCount">0</span>
+                    </button>
+                    <button class="cart-btn" id="cartBtn">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                             <line x1="3" y1="6" x2="21" y2="6"></line>
                             <path d="M16 10a4 4 0 0 1-8 0"></path>
                         </svg>
                         <span class="cart-count" id="cartCount">0</span>
-                    </div>
-
+                    </button>
                     <button class="user-btn" id="userBtn">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -44,80 +50,176 @@
         <div class="container">
             <nav class="breadcrumb">
                 <a href="index.html">Bosh sahifa</a>
-                <span>›</span>
+                <span>/</span>
                 <span id="productBreadcrumb">Mahsulot</span>
             </nav>
 
-            <div class="product-detail" id="productDetail">
-                <!-- Mahsulot ma'lumotlari bu yerda yuklanadi -->
+            <div class="product-detail-container" id="productDetailContainer">
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img id="mainProductImage" src="" alt="">
+                        <div class="image-zoom" id="imageZoom"></div>
+                    </div>
+                    <div class="thumbnail-images" id="thumbnailImages">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-header">
+                        <h1 id="productName">Mahsulot nomi</h1>
+                        <div class="product-rating">
+                            <div class="rating-stars" id="productRating">
+                                <span class="star filled">★</span>
+                                <span class="rating-text">0.0</span>
+                            </div>
+                            <span class="review-count" id="reviewCount">(0 ta izoh)</span>
+                        </div>
+                    </div>
+
+                    <div class="product-price">
+                        <span class="current-price" id="currentPrice">0 so'm</span>
+                        <span class="old-price" id="oldPrice" style="display: none;">0 so'm</span>
+                        <span class="discount-percent" id="discountPercent" style="display: none;">-0%</span>
+                    </div>
+
+                    <div class="product-variants">
+                        <div class="variant-group">
+                            <label>Rang:</label>
+                            <div class="color-options" id="colorOptions">
+                                <button class="color-option active" data-color="black">Qora</button>
+                                <button class="color-option" data-color="white">Oq</button>
+                                <button class="color-option" data-color="blue">Ko'k</button>
+                            </div>
+                        </div>
+                        <div class="variant-group">
+                            <label>Xotira:</label>
+                            <div class="storage-options" id="storageOptions">
+                                <button class="storage-option active" data-storage="128">128GB</button>
+                                <button class="storage-option" data-storage="256">256GB</button>
+                                <button class="storage-option" data-storage="512">512GB</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="qty-btn" id="decreaseQty">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button class="qty-btn" id="increaseQty">+</button>
+                        </div>
+                        <button class="btn btn-primary add-to-cart" id="addToCartBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                            </svg>
+                            Savatga qo'shish
+                        </button>
+                        <button class="btn btn-secondary add-to-wishlist" id="addToWishlistBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                            Sevimlilar
+                        </button>
+                        <button class="btn btn-success buy-now" id="buyNowBtn">
+                            Hoziroq sotib olish
+                        </button>
+                    </div>
+
+                    <div class="product-features">
+                        <h3>Asosiy xususiyatlar:</h3>
+                        <ul id="productFeatures">
+                            <li>Ekran: 6.7" Super Retina XDR</li>
+                            <li>Chipset: A17 Pro</li>
+                            <li>Kamera: 48MP asosiy</li>
+                            <li>Batareya: 4441 mAh</li>
+                        </ul>
+                    </div>
+
+                    <div class="delivery-info">
+                        <div class="delivery-option">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M4 4l5 5"></path>
+                            </svg>
+                            <span>Bepul yetkazib berish (2-3 kun)</span>
+                        </div>
+                        <div class="delivery-option">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 12l2 2 4-4"></path>
+                                <circle cx="12" cy="12" r="10"></circle>
+                            </svg>
+                            <span>Kafolat: 1 yil</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <section class="product-tabs">
+            <!-- Product Tabs -->
+            <div class="product-tabs">
                 <div class="tab-buttons">
-                    <button class="tab-btn active" data-tab="specs">Xususiyatlar</button>
+                    <button class="tab-btn active" data-tab="description">Tavsif</button>
+                    <button class="tab-btn" data-tab="specs">Xususiyatlar</button>
                     <button class="tab-btn" data-tab="reviews">Izohlar</button>
-                    <button class="tab-btn" data-tab="delivery">Yetkazib berish</button>
+                    <button class="tab-btn" data-tab="compare">Taqqoslash</button>
                 </div>
 
                 <div class="tab-content">
-                    <div class="tab-pane active" id="specs">
-                        <div class="specs-grid" id="specsGrid">
-                            <!-- Xususiyatlar bu yerda -->
-                        </div>
+                    <div class="tab-pane active" id="description">
+                        <h3>Mahsulot haqida</h3>
+                        <p id="productDescription">Bu yerda mahsulot haqida batafsil ma'lumot bo'ladi...</p>
+                    </div>
+
+                    <div class="tab-pane" id="specs">
+                        <h3>Texnik xususiyatlar</h3>
+                        <table class="specs-table" id="specsTable">
+                            <tr><td>Ekran</td><td>6.7" Super Retina XDR</td></tr>
+                            <tr><td>Chipset</td><td>A17 Pro</td></tr>
+                            <tr><td>RAM</td><td>8GB</td></tr>
+                            <tr><td>Kamera</td><td>48MP + 12MP + 12MP</td></tr>
+                        </table>
                     </div>
 
                     <div class="tab-pane" id="reviews">
                         <div class="reviews-section">
-                            <div class="add-review" id="addReviewSection">
-                                <h3>Izoh qoldiring</h3>
-                                <div class="rating-select" id="ratingSelect">
-                                    <span class="star" data-rating="1">★</span>
-                                    <span class="star" data-rating="2">★</span>
-                                    <span class="star" data-rating="3">★</span>
-                                    <span class="star" data-rating="4">★</span>
-                                    <span class="star" data-rating="5">★</span>
+                            <div class="reviews-summary">
+                                <div class="rating-overview">
+                                    <div class="avg-rating">
+                                        <span class="rating-number" id="avgRating">0.0</span>
+                                        <div class="rating-stars" id="avgRatingStars"></div>
+                                        <span class="total-reviews" id="totalReviews">0 ta izoh</span>
+                                    </div>
                                 </div>
-                                <textarea id="reviewText" placeholder="Fikringizni yozing..." rows="4"></textarea>
-                                <button class="btn btn-primary" id="submitReview">Yuborish</button>
+                                <button class="btn btn-primary" id="writeReviewBtn">Izoh yozish</button>
                             </div>
                             <div class="reviews-list" id="reviewsList">
-                                <!-- Izohlar bu yerda -->
+                                <!-- Reviews will be loaded here -->
                             </div>
                         </div>
                     </div>
 
-                    <div class="tab-pane" id="delivery">
-                        <div class="delivery-info">
-                            <div class="delivery-option">
-                                <h4>🚚 Tezkor yetkazib berish</h4>
-                                <p>Toshkent bo'ylab 1-2 kun ichida</p>
-                                <p>Narxi: 25,000 so'm</p>
-                            </div>
-                            <div class="delivery-option">
-                                <h4>📦 Ofisdan olish</h4>
-                                <p>Bizning ofisdan bepul olish</p>
-                                <p>Manzil: Amir Temur ko'chasi, 100</p>
-                            </div>
-                            <div class="delivery-option">
-                                <h4>📮 APS Pochta</h4>
-                                <p>Butun O'zbekiston bo'ylab</p>
-                                <p>2-5 kun ichida</p>
+                    <div class="tab-pane" id="compare">
+                        <div class="compare-section">
+                            <h3>Boshqa mahsulotlar bilan taqqoslash</h3>
+                            <div class="compare-products" id="compareProducts">
+                                <!-- Compare products will be loaded here -->
                             </div>
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
 
+            <!-- Related Products -->
             <section class="related-products">
                 <h2>O'xshash mahsulotlar</h2>
                 <div class="products-grid" id="relatedProducts">
-                    <!-- O'xshash mahsulotlar -->
+                    <!-- Related products will be loaded here -->
                 </div>
             </section>
         </div>
     </main>
 
-    <!-- Auth Modal -->
+    <!-- Modals -->
     <div class="modal" id="authModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -141,6 +243,36 @@
         </div>
     </div>
 
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Izoh yozish</h2>
+                <button class="modal-close" id="closeReviewModal">×</button>
+            </div>
+            <form id="reviewForm">
+                <div class="form-group">
+                    <label>Reyting</label>
+                    <div class="rating-input" id="ratingInput">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Izoh</label>
+                    <textarea id="reviewText" placeholder="Mahsulot haqida fikringizni yozing..." rows="4" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Yuborish</button>
+                    <button type="button" class="btn btn-secondary" id="cancelReview">Bekor qilish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
     <script src="product-detail.js"></script>
 </body>
 </html>

@@ -7,9 +7,22 @@
     "image": "https://images.unsplash.com/photo-1696446702098-389f0b60d0bc?w=400&h=400&fit=crop",
     "category": "flagship",
     "isPromo": false,
+    "views": 1,
+    "sales": 4,
+    "rating": 5,
+    "createdAt": "2026-01-14T17:27:41.011Z"
+  },
+  {
+    "id": 1768668355959,
+    "name": "15 PRO MAX",
+    "price": 3400000,
+    "oldPrice": 4000000,
+    "image": "oh y ",
+    "category": "budget",
+    "isPromo": false,
     "views": 0,
     "sales": 0,
     "rating": 5,
-    "createdAt": "2026-01-14T17:27:41.011Z"
+    "createdAt": "2026-01-17T16:45:55.960Z"
   }
 ]
